@@ -284,8 +284,6 @@ The author assumes no responsibility for unauthorized use, damage, credential ex
 
 ## Credits
 
-@sajjadhaqi for initial research and finding
-
-@Git-K3rnel (Amin Aliakbari) for creating PowerShell POC script
-
-DeepSeek V4.1
+- @sajjadhaqi for initial research and finding
+- @Git-K3rnel (Amin Aliakbari) for creating PowerShell PoC script
+- DeepSeek V4.1
