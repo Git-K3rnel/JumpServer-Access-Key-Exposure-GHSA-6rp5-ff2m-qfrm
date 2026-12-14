@@ -154,25 +154,6 @@ http://JUMPSERVER_ADDRESS/api/v1/authentication/access-keys/?_rel=not&action=cre
 > IF one SECRET and ID is not working use other ones, the best one should be lion or chen
 
 
-### Test Environment
-
-Recommended environment:
-
-- An isolated JumpServer instance.
-- A release within the affected version range.
-- A dedicated low-privileged test account.
-- A separate administrator account containing test Access Key records.
-
-### Verification Objectives
-
-The PoC assessment should establish whether:
-
-1. The target runs an affected JumpServer release.
-2. The API accepts the affected filtering behavior.
-3. The server maintains authorization restrictions when processing API filters.
-4. The API uses server-selected serializers rather than client-controlled serializer selection.
-5. The response exposes fields outside the requesting user's authorization scope.
-
 ### Expected Results
 
 | Environment | Expected Security Behavior |
