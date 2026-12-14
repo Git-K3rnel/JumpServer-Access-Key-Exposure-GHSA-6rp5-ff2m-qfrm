@@ -24,6 +24,7 @@ A Proof of Concept (PoC) repository for **GHSA-6rp5-ff2m-qfrm**, a high-severity
 - [Detection and Investigation](#detection-and-investigation)
 - [References](#references)
 - [Disclaimer](#disclaimer)
+- [Credits](#Credits)
 
 ## Overview
 
@@ -281,4 +282,10 @@ Only test systems that you own or have explicit permission to assess.
 
 The author assumes no responsibility for unauthorized use, damage, credential exposure, or other consequences resulting from misuse of the information provided in this repository.
 
-**Use responsibly.**
+## Credits
+
+@sajjadhaqi for initial research and finding
+
+@Git-K3rnel (Amin Aliakbari) for creating PowerShell POC script
+
+DeepSeek V4.1
